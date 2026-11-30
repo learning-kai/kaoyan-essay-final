@@ -18,9 +18,9 @@ import {
   FORMULA_VERIFICATION_NOTES,
 } from './formulas';
 
-describe('公式默写手册（348题）数据完整性、KaTeX 渲染与熟记逻辑单元测试', () => {
-  it('完整转录 348 道题、25 个板块、4 大科目与 8 条校订说明', () => {
-    expect(FORMULAS).toHaveLength(348);
+describe('公式默写手册（358题）数据完整性、KaTeX 渲染与熟记逻辑单元测试', () => {
+  it('完整转录 358 道题、25 个板块、4 大科目与 8 条校订说明', () => {
+    expect(FORMULAS).toHaveLength(358);
     expect(FORMULA_SECTIONS).toHaveLength(25);
     expect(FORMULA_VERIFICATION_NOTES).toHaveLength(8);
 
@@ -36,8 +36,8 @@ describe('公式默写手册（348题）数据完整性、KaTeX 渲染与熟记�
 
     expect(bySubject).toEqual({
       calculus: 144,
-      linalg: 45,
-      probstat: 46,
+      linalg: 53,
+      probstat: 48,
       signals: 113,
     });
 
@@ -52,7 +52,7 @@ describe('公式默写手册（348题）数据完整性、KaTeX 渲染与熟记�
       '$(1+x)^a=1+ax+\\frac{a(a-1)}{2!}x^2+\\frac{a(a-1)(a-2)}{3!}x^3+o(x^3)$'
     );
 
-    // 核对照片新增与对齐项（sin ω0 t、Z 终值、门/抽样函数、单边 Z 移位与 z 域积分）
+    // 核对信号与系统高频项与「频域/$s$域变换挖时域空」规则
     expect(FORMULAS.find((f) => f.id === 'f-296')?.answer).toBe(
       '$j\\pi[\\delta(\\omega+\\omega_0)-\\delta(\\omega-\\omega_0)]$'
     );
@@ -65,9 +65,32 @@ describe('公式默写手册（348题）数据完整性、KaTeX 渲染与熟记�
     expect(FORMULAS.find((f) => f.id === 'f-348')?.answer).toBe(
       '$z^m\\int_z^\\infty\\frac{F(x)}{x^{m+1}}\\,dx$'
     );
+
+    for (const [id, expectedAnswer] of [
+      ['f-299', '$f(t)e^{\\pm j\\omega_0t}$'],
+      ['f-302', '$2\\pi f_1(t)f_2(t)$'],
+      ['f-304', '$(-jt)^nf(t)$'],
+      ['f-307', '$f(t)e^{-at}$'],
+      ['f-345', '$(-t)^nf(t)$'],
+      ['f-346', '$\\pi f(0)\\delta(t)+\\frac{-1}{jt}f(t)$'],
+      ['f-347', '$\\frac{f(t)}{t}$'],
+    ] as const) {
+      const item = FORMULAS.find((f) => f.id === id);
+      expect(item?.question).toContain('________________ $\\longleftrightarrow');
+      expect(item?.answer).toContain(expectedAnswer);
+    }
+
+    // 核对新增线代（秩为1矩阵、特征向量表、二次曲面惯性指数）与单正态抽样分布
+    expect(FORMULAS.find((f) => f.id === 'f-349')?.answer).toContain('$A=\\alpha\\beta^T$');
+    expect(FORMULAS.find((f) => f.id === 'f-350')?.answer).toContain('$A^n=L^{n-1}A');
+    expect(FORMULAS.find((f) => f.id === 'f-351')?.answer).toContain('$A\\nsim\\Lambda$');
+    expect(FORMULAS.find((f) => f.id === 'f-353')?.answer).toContain('$P^{-1}x$');
+    expect(FORMULAS.find((f) => f.id === 'f-354')?.answer).toContain('右边必须为正');
+    expect(FORMULAS.find((f) => f.id === 'f-357')?.answer).toContain('$\\bar{X}$ 与 $S^2$ 相互独立');
+    expect(FORMULAS.find((f) => f.id === 'f-358')?.answer).toContain('\\chi^2(n-1)');
   });
 
-  it('全部 348 道题干、答案、板块标题与校订说明的 LaTeX 均可通过 KaTeX 严格渲染（0 报错，且数学公式内无斜杠分式）', () => {
+  it('全部 358 道题干、答案、板块标题与校订说明的 LaTeX 均可通过 KaTeX 严格渲染（0 报错，且数学公式内无斜杠分式）', () => {
     const texts: string[] = [
       ...FORMULA_SECTIONS.map((s) => s.fullTitle),
       ...FORMULAS.flatMap((f) => [f.question, f.answer, ...f.answerParts]),

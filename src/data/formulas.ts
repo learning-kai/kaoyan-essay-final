@@ -372,12 +372,20 @@ export const FORMULA_SECTIONS: FormulaSection[] = [
       "f-181",
       "f-182",
       "f-183",
+      "f-352",
+      "f-353",
       "f-184",
       "f-185",
+      "f-349",
+      "f-350",
+      "f-351",
       "f-186",
       "f-187",
       "f-188",
-      "f-189"
+      "f-189",
+      "f-354",
+      "f-355",
+      "f-356"
     ]
   },
   {
@@ -439,6 +447,8 @@ export const FORMULA_SECTIONS: FormulaSection[] = [
       "f-221",
       "f-222",
       "f-223",
+      "f-357",
+      "f-358",
       "f-224",
       "f-225",
       "f-226",
@@ -4597,11 +4607,11 @@ export const FORMULAS: FormulaItem[] = [
     "code": "299",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "傅里叶频移性：$f(t)e^{\\pm j\\omega_0t}\\longleftrightarrow$ ________________（口诀：同时移，反频移）",
+    "question": "傅里叶频移性：________________ $\\longleftrightarrow F[j(\\omega\\mp\\omega_0)]$（口诀：同时移，反频移）",
     "hasBlank": true,
-    "answer": "$F[j(\\omega\\mp\\omega_0)]$",
+    "answer": "$f(t)e^{\\pm j\\omega_0t}$",
     "answerParts": [
-      "$F[j(\\omega\\mp\\omega_0)]$"
+      "$f(t)e^{\\pm j\\omega_0t}$"
     ]
   },
   {
@@ -4636,11 +4646,11 @@ export const FORMULAS: FormulaItem[] = [
     "code": "302",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "傅里叶频域卷积定理（时域乘积）：$f_1(t)f_2(t)\\longleftrightarrow$ ________________",
+    "question": "傅里叶频域卷积定理：________________ $\\longleftrightarrow F_1(j\\omega)*F_2(j\\omega)$",
     "hasBlank": true,
-    "answer": "$\\frac{1}{2\\pi}F_1(j\\omega)*F_2(j\\omega)$",
+    "answer": "$2\\pi f_1(t)f_2(t)$（等价：$f_1(t)f_2(t)\\longleftrightarrow\\frac{1}{2\\pi}F_1(j\\omega)*F_2(j\\omega)$）",
     "answerParts": [
-      "$\\frac{1}{2\\pi}F_1(j\\omega)*F_2(j\\omega)$"
+      "$2\\pi f_1(t)f_2(t)$（等价：$f_1(t)f_2(t)\\longleftrightarrow\\frac{1}{2\\pi}F_1(j\\omega)*F_2(j\\omega)$）"
     ]
   },
   {
@@ -4662,11 +4672,11 @@ export const FORMULAS: FormulaItem[] = [
     "code": "304",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "傅里叶频域微分：$(-jt)^nf(t)\\longleftrightarrow$ ________________",
+    "question": "傅里叶频域微分：________________ $\\longleftrightarrow F^{(n)}(j\\omega)$",
     "hasBlank": true,
-    "answer": "$F^{(n)}(j\\omega)$",
+    "answer": "$(-jt)^nf(t)$",
     "answerParts": [
-      "$F^{(n)}(j\\omega)$"
+      "$(-jt)^nf(t)$"
     ]
   },
   {
@@ -4701,11 +4711,11 @@ export const FORMULAS: FormulaItem[] = [
     "code": "307",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "单边拉普拉斯频移性：$f(t)e^{-at}\\longleftrightarrow$ ________________",
+    "question": "单边拉普拉斯频移性：________________ $\\longleftrightarrow F(s+a)$",
     "hasBlank": true,
-    "answer": "$F(s+a)$",
+    "answer": "$f(t)e^{-at}$",
     "answerParts": [
-      "$F(s+a)$"
+      "$f(t)e^{-at}$"
     ]
   },
   {
@@ -5208,11 +5218,11 @@ export const FORMULAS: FormulaItem[] = [
     "code": "345",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "单边拉普拉斯 $s$ 域微分：$(-t)^nf(t)\\longleftrightarrow$ ________________",
+    "question": "单边拉普拉斯 $s$ 域微分：________________ $\\longleftrightarrow F^{(n)}(s)$",
     "hasBlank": true,
-    "answer": "$F^{(n)}(s)$",
+    "answer": "$(-t)^nf(t)$",
     "answerParts": [
-      "$F^{(n)}(s)$"
+      "$(-t)^nf(t)$"
     ]
   },
   {
@@ -5221,7 +5231,7 @@ export const FORMULAS: FormulaItem[] = [
     "code": "346",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "傅里叶频域积分：$F^{(-1)}(j\\omega)$ 对应的时域表达为 ________________",
+    "question": "傅里叶频域积分：________________ $\\longleftrightarrow F^{(-1)}(j\\omega)$",
     "hasBlank": true,
     "answer": "$\\pi f(0)\\delta(t)+\\frac{-1}{jt}f(t)$",
     "answerParts": [
@@ -5234,11 +5244,11 @@ export const FORMULAS: FormulaItem[] = [
     "code": "347",
     "subject": "signals",
     "sectionId": "sig-05",
-    "question": "单边拉普拉斯 $s$ 域积分：$\\frac{f(t)}{t}\\longleftrightarrow$ ________________",
+    "question": "单边拉普拉斯 $s$ 域积分：________________ $\\longleftrightarrow \\int_s^\\infty F(\\lambda)\\,d\\lambda$",
     "hasBlank": true,
-    "answer": "$\\int_s^\\infty F(\\lambda)\\,d\\lambda$",
+    "answer": "$\\frac{f(t)}{t}$",
     "answerParts": [
-      "$\\int_s^\\infty F(\\lambda)\\,d\\lambda$"
+      "$\\frac{f(t)}{t}$"
     ]
   },
   {
@@ -5252,6 +5262,149 @@ export const FORMULAS: FormulaItem[] = [
     "answer": "$z^m\\int_z^\\infty\\frac{F(x)}{x^{m+1}}\\,dx$",
     "answerParts": [
       "$z^m\\int_z^\\infty\\frac{F(x)}{x^{m+1}}\\,dx$"
+    ]
+  },
+  {
+    "id": "f-349",
+    "num": 349,
+    "code": "349",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "秩为 $1$ 的 $n$ 阶矩阵 $A$ 可分解为何种形式？其迹 $\\operatorname{tr}(A)$ 等于什么？",
+    "hasBlank": false,
+    "answer": "可分解为 $A=\\alpha\\beta^T$（$\\alpha,\\beta$ 为非零列向量）；$\\operatorname{tr}(A)=\\alpha^T\\beta=\\beta^T\\alpha=L$",
+    "answerParts": [
+      "可分解为 $A=\\alpha\\beta^T$（$\\alpha,\\beta$ 为非零列向量）",
+      "$\\operatorname{tr}(A)=\\alpha^T\\beta=\\beta^T\\alpha=L$"
+    ]
+  },
+  {
+    "id": "f-350",
+    "num": 350,
+    "code": "350",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "秩为 $1$ 的矩阵 $A=\\alpha\\beta^T$（记 $L=\\operatorname{tr}(A)$），$A^2$ 与 $A^n$ 分别等于什么？",
+    "hasBlank": false,
+    "answer": "$A^2=LA$；$A^n=L^{n-1}A=[\\operatorname{tr}(A)]^{n-1}A$",
+    "answerParts": [
+      "$A^2=LA$",
+      "$A^n=L^{n-1}A=[\\operatorname{tr}(A)]^{n-1}A$"
+    ]
+  },
+  {
+    "id": "f-351",
+    "num": 351,
+    "code": "351",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "秩为 $1$ 的 $n$ 阶矩阵 $A=\\alpha\\beta^T$ 的特征值、对应特征向量及可相似对角化判据。",
+    "hasBlank": false,
+    "answer": "特征值为 $\\operatorname{tr}(A),0,0,\\dots,0$（$n-1$ 个 $0$）；$\\operatorname{tr}(A)$ 对应特征向量 $\\alpha$，$0$ 对应 $Ax=0$ 的非零解；$\\operatorname{tr}(A)\\ne0$ 则 $A\\sim\\Lambda$（可相似对角化），$\\operatorname{tr}(A)=0$ 则 $A\\nsim\\Lambda$（不可相似对角化）",
+    "answerParts": [
+      "特征值为 $\\operatorname{tr}(A),0,0,\\dots,0$（$n-1$ 个 $0$）",
+      "$\\operatorname{tr}(A)$ 对应特征向量 $\\alpha$；$0$ 对应 $Ax=0$ 的非零解",
+      "$\\operatorname{tr}(A)\\ne0$ 则 $A\\sim\\Lambda$（可相似对角化）；$\\operatorname{tr}(A)=0$ 则 $A\\nsim\\Lambda$（不可相似对角化）"
+    ]
+  },
+  {
+    "id": "f-352",
+    "num": 352,
+    "code": "352",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "若 $Ax=\\lambda x$，写出 $kA+bE$、$A^k$、$A^{-1}$、$A^*$ 的特征值及对应特征向量（$A$ 可逆时适用 $A^{-1},A^*$）。",
+    "hasBlank": false,
+    "answer": "特征值依次为 $k\\lambda+b$、$\\lambda^k$、$\\frac{1}{\\lambda}$、$\\frac{|A|}{\\lambda}$；四者对应的特征向量均保持 $x$ 不变",
+    "answerParts": [
+      "特征值依次为 $k\\lambda+b$、$\\lambda^k$、$\\frac{1}{\\lambda}$、$\\frac{|A|}{\\lambda}$",
+      "四者对应的特征向量均保持 $x$ 不变"
+    ]
+  },
+  {
+    "id": "f-353",
+    "num": 353,
+    "code": "353",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "若 $Ax=\\lambda x$，转置矩阵 $A^T$ 与相似矩阵 $P^{-1}AP$ 的特征值与特征向量分别如何变化？",
+    "hasBlank": false,
+    "answer": "$A^T$：特征值仍为 $\\lambda$，特征向量一般改变，需另行计算；$P^{-1}AP$：特征值仍为 $\\lambda$，对应特征向量变为 $P^{-1}x$",
+    "answerParts": [
+      "$A^T$：特征值仍为 $\\lambda$，特征向量一般改变，需另行计算",
+      "$P^{-1}AP$：特征值仍为 $\\lambda$，对应特征向量变为 $P^{-1}x$"
+    ]
+  },
+  {
+    "id": "f-354",
+    "num": 354,
+    "code": "354",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "二次曲面与二次型（一）：用正负惯性指数判别时右边有何前提？写出椭圆锥面与椭球面的方程及正、负惯性指数。",
+    "hasBlank": false,
+    "answer": "前提：非齐次标准方程等号右边必须为正（先化为 $=1$）；椭圆锥面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=z^2$：正 $2$、负 $1$；椭球面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$：正 $3$、负 $0$",
+    "answerParts": [
+      "前提：非齐次标准方程等号右边必须为正（先化为 $=1$ 再数正负惯性指数）",
+      "椭圆锥面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=z^2$（即 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-z^2=0$）：正 $2$、负 $1$",
+      "椭球面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$：正 $3$、负 $0$"
+    ]
+  },
+  {
+    "id": "f-355",
+    "num": 355,
+    "code": "355",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "二次曲面与二次型（二）：写出单叶双曲面与双叶双曲面的标准方程（右边为正）及正、负惯性指数。",
+    "hasBlank": false,
+    "answer": "单叶双曲面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$：正 $2$、负 $1$；双叶双曲面 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$：正 $1$、负 $2$",
+    "answerParts": [
+      "单叶双曲面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$：正 $2$、负 $1$",
+      "双叶双曲面 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$：正 $1$、负 $2$"
+    ]
+  },
+  {
+    "id": "f-356",
+    "num": 356,
+    "code": "356",
+    "subject": "linalg",
+    "sectionId": "la-03",
+    "question": "二次曲面与二次型（三）：写出椭圆柱面与双曲柱面的标准方程（右边为正）及正、负惯性指数。",
+    "hasBlank": false,
+    "answer": "椭圆柱面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$：正 $2$、负 $0$；双曲柱面 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$：正 $1$、负 $1$",
+    "answerParts": [
+      "椭圆柱面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$：正 $2$、负 $0$",
+      "双曲柱面 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$：正 $1$、负 $1$"
+    ]
+  },
+  {
+    "id": "f-357",
+    "num": 357,
+    "code": "357",
+    "subject": "probstat",
+    "sectionId": "stat-01",
+    "question": "单正态总体 $X_1,\\dots,X_n\\sim N(\\mu,\\sigma^2)$ 抽样分布（一）：$\\bar{X}$ 与 $S^2$ 有何关系？写出 $\\bar{X}$ 及其标准化的分布。",
+    "hasBlank": false,
+    "answer": "$\\bar{X}$ 与 $S^2$ 相互独立；$\\bar{X}\\sim N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)$；$\\frac{\\bar{X}-\\mu}{\\frac{\\sigma}{\\sqrt{n}}}\\sim N(0,1)$",
+    "answerParts": [
+      "$\\bar{X}$ 与 $S^2$ 相互独立",
+      "$\\bar{X}\\sim N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)$",
+      "$\\frac{\\bar{X}-\\mu}{\\frac{\\sigma}{\\sqrt{n}}}\\sim N(0,1)$"
+    ]
+  },
+  {
+    "id": "f-358",
+    "num": 358,
+    "code": "358",
+    "subject": "probstat",
+    "sectionId": "stat-01",
+    "question": "单正态总体 $X_1,\\dots,X_n\\sim N(\\mu,\\sigma^2)$ 抽样分布（二）：写出按总体均值 $\\mu$ 与按样本均值 $\\bar{X}$ 标准化的两个 $\\chi^2$ 分布公式。",
+    "hasBlank": false,
+    "answer": "$\\sum_{i=1}^n\\left(\\frac{X_i-\\mu}{\\sigma}\\right)^2\\sim\\chi^2(n)$；$\\sum_{i=1}^n\\frac{(X_i-\\bar{X})^2}{\\sigma^2}=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$",
+    "answerParts": [
+      "$\\sum_{i=1}^n\\left(\\frac{X_i-\\mu}{\\sigma}\\right)^2\\sim\\chi^2(n)$",
+      "$\\sum_{i=1}^n\\frac{(X_i-\\bar{X})^2}{\\sigma^2}=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$"
     ]
   }
 ];
