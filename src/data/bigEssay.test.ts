@@ -49,11 +49,11 @@ const UNIVERSAL_BIG_SENTENCES_SPEC: { id: string; en: string }[] = [
   },
   {
     id: 'big.p2.s2',
-    en: "In today's fast-paced world, {{X}}, far from being a minor detail, plays an increasingly vital role in everyday life, enabling people to {{DO}}.",
+    en: "In today's busy world, {{X}}, far from being a small matter, plays a more important role in everyday life, enabling people to {{DO}}.",
   },
   {
     id: 'big.p2.s3',
-    en: "Moreover, the growing recognition and clear benefits associated with {{X}} meet people's real needs and further strengthen its lasting significance.",
+    en: "Moreover, the growing support and clear benefits brought by {{X}} meet people's real needs and further strengthen its long-term value.",
   },
   {
     id: 'big.p2.s4',
@@ -61,15 +61,15 @@ const UNIVERSAL_BIG_SENTENCES_SPEC: { id: string; en: string }[] = [
   },
   {
     id: 'big.p3.s1',
-    en: 'What ultimately determines the value of {{X}} is not mere form, but whether it is put into practice wisely and responsibly.',
+    en: 'What really decides the value of {{X}} is not empty words, but whether it is put into practice wisely and responsibly.',
   },
   {
     id: 'big.p3.s2',
-    en: 'Society should provide more support and guidance, addressing related challenges while creating a favorable environment for {{X}}.',
+    en: 'Society should provide more support and help, solving real problems while creating a better environment for {{X}}.',
   },
   {
     id: 'big.p3.s3',
-    en: 'Individuals, meanwhile, should approach {{X}} with a rational mindset, neither ignoring its benefits nor failing to take concrete action.',
+    en: 'Individuals, meanwhile, should approach {{X}} with a clear mind, neither ignoring its benefits nor failing to take concrete action.',
   },
   {
     id: 'big.p3.s4',
@@ -244,8 +244,8 @@ describe('大作文真·万能 5 空体系与 3 壳（图画/图表/双图/图�
     expect(fullEssay.wordCount).toBeLessThanOrEqual(215);
 
     const droppedText = fullEssay.fullText.replace(
-      'Individuals, meanwhile, should approach family companionship with a rational mindset, neither ignoring its benefits nor failing to take concrete action.',
-      'Individuals, meanwhile, should approach family companionship with a rational mindset.'
+      'Individuals, meanwhile, should approach family companionship with a clear mind, neither ignoring its benefits nor failing to take concrete action.',
+      'Individuals, meanwhile, should approach family companionship with a clear mind.'
     );
     const missingGrade = gradeBigEssayAlignment(droppedText, {
       format: 'picture',
